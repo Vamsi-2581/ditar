@@ -2,6 +2,11 @@
 name: adr-0001-governanca-sdd-tailorizada
 description: ADR-0001 — adoção de uma governança SDD tailorizada (do spec-driven) para o projeto Ditar.
 alwaysApply: false
+adr: 1
+titulo: 'Adotar governança SDD tailorizada (do spec-driven)'
+status: aceito
+data: 2026-06-28
+impacto: 'Projeto ganha `governance/` com ADRs e specs derivados do scaffold spec-driven, em versão para uma pessoa'
 ---
 
 # ADR-0001: Adotar governança SDD tailorizada (do `spec-driven`)

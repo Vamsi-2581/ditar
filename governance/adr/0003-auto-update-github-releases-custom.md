@@ -2,6 +2,11 @@
 name: adr-0003-auto-update
 description: ADR-0003 — mecanismo de auto-update do Ditar (updater custom via GitHub Releases, não WinSparkle).
 alwaysApply: false
+adr: 3
+titulo: 'Auto-update via updater custom (GitHub Releases)'
+status: aceito
+data: 2026-06-28
+impacto: 'Auto-update por updater próprio lendo GitHub Releases; WinSparkle e tufup descartados. Refina o ADR-0002'
 ---
 
 # ADR-0003: Auto-update via updater custom (GitHub Releases)

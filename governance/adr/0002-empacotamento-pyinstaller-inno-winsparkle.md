@@ -2,6 +2,11 @@
 name: adr-0002-empacotamento
 description: ADR-0002 — rota de empacotamento e distribuição do Ditar (PyInstaller onedir + Inno Setup + auto-update).
 alwaysApply: false
+adr: 2
+titulo: 'Empacotamento e distribuição via PyInstaller (onedir) + Inno Setup + auto-update'
+status: aceito
+data: 2026-06-28
+impacto: 'Distribuição Windows sem exigir Python: PyInstaller onedir + instalador Inno; code signing adiado para a R4'
 ---
 
 # ADR-0002: Empacotamento e distribuição via PyInstaller (onedir) + Inno Setup + auto-update

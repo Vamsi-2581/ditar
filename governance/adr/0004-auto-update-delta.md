@@ -2,6 +2,11 @@
 name: adr-0004-auto-update-delta
 description: ADR-0004 — auto-update por delta (só arquivos que mudaram), substitui o download do instalador inteiro do ADR-0003.
 alwaysApply: false
+adr: 4
+titulo: 'Auto-update por delta (arquivos que mudaram), não o instalador inteiro'
+status: aceito
+data: 2026-06-28
+impacto: 'Update baixa só os arquivos alterados; substitui a etapa de download do ADR-0003 (~1 GB por update)'
 ---
 
 # ADR-0004: Auto-update por delta (arquivos que mudaram), não o instalador inteiro

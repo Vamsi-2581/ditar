@@ -2,6 +2,11 @@
 name: adr-0005-code-signing-trusted-signing-gatilho
 description: ADR-0005 — code signing (US-5.3) via Azure Trusted Signing; mantém adiado e fixa gatilho + pré-requisito de elegibilidade. Detalha o que o ADR-0002 deixou em uma linha.
 alwaysApply: false
+adr: 5
+titulo: 'Code signing (US-5.3) — manter adiado, com gatilho e elegibilidade explícitos'
+status: aceito
+data: 2026-06-29
+impacto: 'Code signing segue adiado, mas com gatilho e pré-requisito de elegibilidade do Azure Trusted Signing fixados. Detalha a decisão #6 do ADR-0002'
 ---
 
 # ADR-0005: Code signing (US-5.3) — manter adiado, com gatilho e elegibilidade explícitos
@@ -53,5 +58,5 @@ cert EV com token USB (caro e quebra CI).
 
 ## Rastreabilidade
 - Backlog: US-5.3 (R4) em [business-case.md §7/§R4](../business-case.md) e [roadmap.md](../roadmap.md).
-- Gatilho-irmão registrado em [STATE.md](../STATE.md) (seção de decisões adiadas).
+- Gatilho-irmão registrado em [STATE.md](audio/STATE.md) (seção de decisões adiadas).
 - Origem: [ADR-0002 decisão #6](0002-empacotamento-pyinstaller-inno-winsparkle.md).
