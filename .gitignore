@@ -36,3 +36,9 @@ build/work/
 build/installer-output/
 build/delta-output/
 build/manifests/
+
+# Diario de sessao do /diario: fica so no disco, nunca versionado (padrao do workspace).
+# Hoje um diario .md ja cairia na regra "*.md" acima, mas por acidente — esta linha torna a
+# intencao explicita e cobre arquivo que nao seja .md. O repo e PUBLICO: diario carrega
+# contexto de trabalho e tabela de custo por sessao.
+logs/
