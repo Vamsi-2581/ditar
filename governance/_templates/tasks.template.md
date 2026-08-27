@@ -34,4 +34,4 @@ alwaysApply: false
 - [ ] Decisões difíceis de reverter viraram ADR em `governance/adr/`
 - [ ] Glossário (`tailoring.md` §4) atualizado se surgiu termo novo
 - [ ] A spec reflete o que foi construído
-- [ ] [`governance/STATE.md`](../STATE.md) atualizado (próximo passo / decisões)
+- [ ] [`governance/STATE.md`](../../STATE.md) atualizado (próximo passo / decisões)

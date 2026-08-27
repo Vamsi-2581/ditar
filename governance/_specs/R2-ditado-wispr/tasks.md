@@ -60,7 +60,7 @@ Correções:
 - [x] AC-1..AC-5 implementados (fatia 1 + fatia 2)
 - [x] **Confirmação humana COMPLETA:** mic + som + HUD + modo hold (segurar e falar) — tudo OK pelo usuário
 - [x] Instalador repackage (`Ditar-Setup-1.2.1.exe`, 1,03 GB, instalado e rodando)
-- [x] [`STATE.md`](../../STATE.md) atualizado
+- [x] [`STATE.md`](../../../STATE.md) atualizado
 - [x] Reconciliação com o business case feita (R2-exec ≠ R2-original; ver business-case §11)
 
 

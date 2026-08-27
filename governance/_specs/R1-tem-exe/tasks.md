@@ -66,7 +66,7 @@ Instalador final: `Ditar-Setup-1.0.0.exe` = **1.057 MB (~1,03 GB)** (bundle 2,13
 - [x] Decisões difíceis de reverter em ADR (ADR-0002) — rota confirmada na prática
 - [x] Glossário (`tailoring.md` §4) — sem termos novos
 - [x] Spec reflete o que foi construído (ver design.md §8)
-- [x] [`governance/STATE.md`](../../STATE.md) atualizado
+- [x] [`governance/STATE.md`](../../../STATE.md) atualizado
 
 
 

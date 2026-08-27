@@ -21,7 +21,7 @@ contexto **solo + Claude Code, brownfield, baixa cerimônia**.
 | [`business-case.md`](business-case.md) | **Por quê** fazer e **para quem**? Custos, benefícios, métricas | Ponto no tempo (justificativa) |
 | [`tailoring.md`](tailoring.md) | **Qual governança** adotamos do spec-driven e por quê | Decisão de processo |
 | [`roadmap.md`](roadmap.md) | Em **que ordem** entregamos (Now/Next/Later → R1–R4) | Vivo |
-| [`STATE.md`](STATE.md) | **Onde paramos**, próximo passo, bloqueios | Volátil |
+| [`STATE.md`](../STATE.md) | **Onde paramos**, próximo passo, bloqueios | Volátil |
 | [`adr/`](adr/) | **Por que** decidimos X (decisões difíceis de reverter) | Durável / imutável |
 | [`_templates/`](_templates/) | Andaime de `spec.md` + `tasks.md` para cada release | Template |
 
@@ -39,4 +39,4 @@ business-case (já feito)  →  roadmap (R1–R4)  →  por release: spec.md + t
 ## Estado atual
 
 Fase **discovery concluída** (este business case). Próximo passo registrado em
-[`STATE.md`](STATE.md). Nada foi implementado ainda — "antes de planejar de fato".
+[`STATE.md`](../STATE.md). Nada foi implementado ainda — "antes de planejar de fato".

@@ -44,7 +44,7 @@ tinha o apply antigo). Instalada 1.3.1 (apply corrigido) → detecta 1.3.2 → a
 - [x] AC-4 (rollback) — reinstalar release anterior do GitHub (releases ficam disponíveis)
 - [x] Release publicada; instalada enxerga o update
 - [~] **Confirmação humana pendente:** clicar "Atualizar (delta)" e ver o app voltar já atualizado
-- [x] [`STATE.md`](../../STATE.md) atualizado
+- [x] [`STATE.md`](../../../STATE.md) atualizado
 
 ## Fatia 3 — DELTA (ADR-0004) — substitui o download do instalador inteiro
 **Motivo:** baixar 1 GB pela CDN do GitHub (~0,1 MB/s no Brasil) era inviável. Medido: entre
