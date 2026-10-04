@@ -22,6 +22,10 @@ DEFAULTS: dict = {
     "model": "large-v3-turbo",   # modelo faster-whisper (troca exige reiniciar o Ditar)
     "language": "pt",            # "pt" | "en" | "auto" (auto = detectar; aplica ao vivo)
     "onboarded": False,          # tela de boas-vindas (privacidade) ja foi mostrada?
+    "tts_voice": "pf_dora",      # voz do `falar` (Kokoro pt-BR: pf_dora | pm_alex | pm_santa)
+    "tts_speed": 1.0,            # velocidade do `falar` (1.0 = normal)
+    "tts_clone_voice": "eliezer",  # `falar --motor clone`: ~/.cache/ditar/vozes/<nome>.wav
+    "tts_hotkey": "ctrl+alt+l",  # le em voz alta o texto selecionado (o mesmo atalho para)
 }
 
 

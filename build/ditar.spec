@@ -29,6 +29,10 @@ datas += collect_data_files("sounddevice")
 
 hiddenimports = ["pystray._win32", "config", "settings", "firstrun", "hud", "version", "updater", "db", "history", "onboarding"]
 
+# `falar` (texto -> voz, Kokoro) fica FORA da release ate revisar a licenca: o espeak-ng
+# (fonemas, via espeakng-loader/phonemizer) e GPL-3 e o Ditar e MIT. ditar.py tolera a ausencia.
+excludes_falar = ["falar", "falar_norm", "kokoro_onnx", "phonemizer", "espeakng_loader", "num2words"]
+
 # ditar.py é superconjunto de imports do transcrever.py → seu fecho cobre os dois exes.
 a = Analysis(
     [str(PROJ / "ditar.py")],
@@ -36,11 +40,13 @@ a = Analysis(
     binaries=binaries,
     datas=datas,
     hiddenimports=hiddenimports,
+    excludes=excludes_falar,
     noarchive=False,
 )
 b = Analysis(
     [str(PROJ / "transcrever.py")],
     pathex=[str(PROJ)],
+    excludes=excludes_falar,
     noarchive=False,
 )
 

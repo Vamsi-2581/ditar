@@ -41,6 +41,10 @@ import hud  # noqa: E402       (HUD flutuante "Ouvindo.../Escrevendo...")
 import version  # noqa: E402   (versao do app, p/ auto-update)
 import updater  # noqa: E402   (auto-update via GitHub Releases — ADR-0003/0004)
 import db  # noqa: E402         (historico de ditados em SQLite)
+try:  # caminho inverso: le texto em voz alta (Kokoro em CPU). Fora do build da release.
+    import falar  # noqa: E402
+except ImportError:
+    falar = None
 
 import numpy as np  # noqa: E402
 import sounddevice as sd  # noqa: E402
@@ -195,6 +199,7 @@ class Ditador:
         self._frames: list[np.ndarray] = []
         self._stream: sd.InputStream | None = None
         self._tray = None               # pystray.Icon, se houver
+        self.leitor = None              # falar.Leitor (ler selecao), atribuido no main()
 
     # -- captura do microfone ----------------------------------------------
     def _on_audio(self, indata, frames, time_info, status) -> None:
@@ -406,6 +411,8 @@ class Ditador:
 
         menu = pystray.Menu(
             pystray.MenuItem("Ligar/Desligar gravacao", lambda: self.toggle()),
+            pystray.MenuItem("Ler texto copiado / parar leitura",
+                             lambda: self.leitor and self.leitor.alternar(da_selecao=False)),
             pystray.MenuItem("Configuracoes...", lambda: self._spawn_self(["--settings"])),
             pystray.MenuItem("Historico", lambda: self._spawn_self(["--history"])),
             pystray.MenuItem("Verificar atualizacoes", lambda: self._spawn_self(["--check-update"])),
@@ -595,22 +602,36 @@ def main() -> None:
                       sound=bool(cfg.get("sound", True)), mic_device=cfg.get("mic_device"),
                       hotkey=hotkey, hud_ctl=the_hud, model_name=model_name)
 
-    def _apply_activation(hk: str, md: str) -> str:
-        """(Re)registra o atalho conforme o modo. Pode ser chamado ao vivo."""
+    # Ler selecao em voz alta. Ao terminar, o HUD volta ao estado do ditado (pode estar gravando).
+    def _hud_leitura(st: str) -> None:
+        if the_hud is not None:
+            the_hud.set_state(st if st == "speaking" else ditador._state)
+
+    leitor = falar.Leitor(on_state=_hud_leitura) if falar else None
+    ditador.leitor = leitor
+    tts_hotkey = cfg.get("tts_hotkey") or "ctrl+alt+l"
+
+    def _apply_activation(hk: str, md: str, tts_hk: str) -> str:
+        """(Re)registra os atalhos (ditado conforme o modo + leitura). Pode ser chamado ao vivo."""
         try:
             keyboard.unhook_all_hotkeys()
         except Exception:
             pass  # keyboard 0.13.5 levanta AttributeError se nada foi registrado ainda
         ditador.hotkey = hk
+        if leitor is not None:
+            # trigger_on_release: o Ctrl+C da copia so sai depois de soltar Ctrl+Alt
+            keyboard.add_hotkey(tts_hk, leitor.alternar, trigger_on_release=True)
         if md == "hold":
             keyboard.add_hotkey(hk, ditador.hold_press, trigger_on_release=False)
             return "SEGURAR p/ falar"
         keyboard.add_hotkey(hk, ditador.toggle)
         return "toggle (aperta/aperta)"
 
-    modo_txt = _apply_activation(hotkey, mode)
+    modo_txt = _apply_activation(hotkey, mode, tts_hotkey)
     mic_txt = "padrao do Windows" if cfg.get("mic_device") is None else f"indice {cfg['mic_device']}"
-    print(f"[ditar] pronto. Atalho: {hotkey.upper()} | modo: {modo_txt} | mic: {mic_txt}.")
+    ler_txt = tts_hotkey.upper() if leitor else "indisponivel"
+    print(f"[ditar] pronto. Atalho: {hotkey.upper()} | modo: {modo_txt} | mic: {mic_txt} | "
+          f"ler selecao: {ler_txt}.")
 
     # Aplica mudancas de Configuracoes AO VIVO (sem reiniciar): observa o config.json.
     def _watch_config() -> None:
@@ -618,7 +639,7 @@ def main() -> None:
             last_m = config.CONFIG_PATH.stat().st_mtime
         except Exception:
             last_m = 0.0
-        applied = (mode, hotkey)
+        applied = (mode, hotkey, tts_hotkey)
         while True:
             time.sleep(1.5)
             try:
@@ -631,10 +652,12 @@ def main() -> None:
             c = config.load()
             nm = (c.get("mode") or "toggle").lower()
             nh = c.get("hotkey") or hotkey
-            if (nm, nh) != applied:
-                t = _apply_activation(nh, nm)
-                applied = (nm, nh)
-                print(f"[ditar] config aplicada ao vivo: modo {t}, atalho {nh.upper()}.")
+            nt = c.get("tts_hotkey") or tts_hotkey
+            if (nm, nh, nt) != applied:
+                t = _apply_activation(nh, nm, nt)
+                applied = (nm, nh, nt)
+                print(f"[ditar] config aplicada ao vivo: modo {t}, atalho {nh.upper()}, "
+                      f"ler selecao {nt.upper()}.")
 
     threading.Thread(target=_watch_config, daemon=True).start()
 

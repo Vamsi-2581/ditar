@@ -79,6 +79,11 @@ class HUD:
                     cv.itemconfig(txt, text="Escrevendo…")
                     if not shown["v"]:
                         root.deiconify(); place(); shown["v"] = True
+                elif st == "speaking":  # comando falar (ler selecao)
+                    cv.itemconfig(dot, fill="#3b82e2")
+                    cv.itemconfig(txt, text="Lendo…")
+                    if not shown["v"]:
+                        root.deiconify(); place(); shown["v"] = True
                 else:
                     if shown["v"]:
                         root.withdraw(); shown["v"] = False
