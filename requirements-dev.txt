@@ -1,0 +1,3 @@
+# Ferramentas de desenvolvimento (testes e lint). O runtime esta em requirements.txt.
+pytest==8.4.2
+ruff==0.14.0

@@ -1,0 +1,7 @@
+target-version = "py312"
+line-length = 120
+extend-exclude = ["build", ".venv"]
+
+[lint]
+# E702 (varios comandos na mesma linha com ";") e estilo deliberado no laco do HUD.
+ignore = ["E702"]

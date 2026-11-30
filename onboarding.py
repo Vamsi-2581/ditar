@@ -8,7 +8,6 @@ from __future__ import annotations
 
 def open_onboarding() -> None:
     import tkinter as tk
-    import webbrowser
     from tkinter import ttk
 
     root = tk.Tk()
