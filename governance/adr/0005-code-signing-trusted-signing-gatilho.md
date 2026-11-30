@@ -14,6 +14,7 @@ impacto: 'Code signing segue adiado, mas com gatilho e pré-requisito de elegibi
 - **Status:** aceito
 - **Data:** 2026-06-29
 - **Decisores:** Eliezer Carsoni (dono do produto / GP), Claude Code
+- **Revisão:** [ADR-0007](0007-code-signing-signpath-foundation.md) (proposto, 2026-11-30) troca a rota — Azure inelegível para pessoa física fora de EUA/Canadá.
 - **Detalha:** a decisão #6 do [ADR-0002](0002-empacotamento-pyinstaller-inno-winsparkle.md)
   ("code signing adiado para a R4"), sem substituí-la.
 

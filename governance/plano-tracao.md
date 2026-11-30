@@ -40,14 +40,19 @@ Quem chega precisa entender em 10 segundos e achar por onde entrar.
 
 ## Fase 1 — Tirar barreira de entrada (dez/2026, 2ª quinzena)
 
-- [ ] **CI no GitHub Actions**: lint + testes + build do PyInstaller em cada PR. Contribuidor
-      externo não confia em repo sem check verde.
-- [ ] **Rodar do fonte sem GPU** documentado (fallback CPU já existe; falta o passo a passo).
-- [ ] **Code signing** (ADR-0005): o aviso do SmartScreen derruba download de quem não conhece o
-      projeto. Reavaliar o gatilho do ADR à luz desta meta.
-- [ ] Avaliar instalador leve (sem CUDA, ~150 MB) para quem não tem NVIDIA — 1 GB assusta.
+- [x] **CI no GitHub Actions**: ruff + pytest em cada push/PR (`.github/workflows/ci.yml`,
+      30/11/2026). O job de build do instalador ficou para contribuidor: issue #12.
+- [x] **Rodar do fonte sem GPU** documentado (README e CONTRIBUTING) e verificado em 30/11/2026:
+      `ditar.py --check --device cpu` carrega `large-v3-turbo` (12,5 s) e `small` (1,3 s).
+- [x] **Code signing** reavaliado → [ADR-0007](adr/0007-code-signing-signpath-foundation.md)
+      (proposto): Azure inelegível para pessoa física no Brasil; rota = SignPath Foundation
+      (grátis para OSS), que exige build no CI (#12) e pacote sem binário proprietário (#15).
+- [ ] **Candidatura à SignPath Foundation** (ação do Eliezer) — depois de #12 e #15 fechados.
+- [x] Instalador leve avaliado: virou a issue #15 (`help wanted`), agora no caminho crítico da
+      assinatura.
 
-**Verify:** PR de teste vindo de um fork passa no CI sem intervenção.
+**Verify:** PR de teste vindo de um fork passa no CI sem intervenção — confirma-se no 1º PR
+externo.
 
 ## Fase 2 — Lançamento (jan/2027)
 
