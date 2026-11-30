@@ -19,12 +19,20 @@ Menu Iniciar e na Área de Trabalho.
 > GPU NVIDIA é usada automaticamente (as libs CUDA vêm no pacote). Sem GPU, cai para CPU.
 > Na 1ª execução, o modelo de voz (~1,5 GB) é baixado uma vez (com barra de progresso).
 
+> **Aviso do Windows SmartScreen.** O instalador ainda **não é assinado digitalmente**, então
+> o Windows mostra *"O Windows protegeu o computador"*. Para seguir: **Mais informações →
+> Executar assim mesmo**. A assinatura gratuita para projetos open source está a caminho
+> ([ADR-0007](governance/adr/0007-code-signing-signpath-foundation.md)): o instalador passa a
+> ser gerado no GitHub Actions ([#12](https://github.com/eliezercarsoni/ditar/issues/12)) e
+> assinado pela SignPath Foundation. Se preferir não executar o binário, rode do código-fonte
+> (seção *Desenvolvimento*) — são três comandos.
+
 ## Ditado por voz
 
 Um ícone fica na **bandeja do sistema**. Atalho padrão: **`CTRL+ALT+D`** (configurável).
 
-- **Modo Segurar** (padrão): segure `CTRL+ALT+D` enquanto fala, solte → o texto é digitado no app em foco.
-- **Modo Toggle**: aperte para começar, aperte de novo para parar.
+- **Modo Toggle** (padrão): aperte para começar, aperte de novo para parar.
+- **Modo Segurar**: segure `CTRL+ALT+D` enquanto fala, solte → o texto é digitado no app em foco.
 - Um **HUD** flutuante mostra "Ouvindo…" / "Escrevendo…"; um **som suave** marca início/fim.
 - O texto é colado via clipboard (robusto para acentuação PT) e o clipboard anterior é restaurado;
   se o clipboard estiver ocupado por outro app, o Ditar digita o texto direto (SendInput) — sem perder o ditado.

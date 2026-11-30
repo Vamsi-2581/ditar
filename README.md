@@ -25,6 +25,14 @@ Desktop shortcuts.
 > An NVIDIA GPU is used automatically (CUDA libraries are bundled). Without one, Ditar falls
 > back to CPU. On first launch the speech model (~1.5 GB) is downloaded once, with a progress bar.
 
+> **Windows SmartScreen warning.** The installer is **not code-signed yet**, so Windows shows
+> *"Windows protected your PC"*. To continue: **More info → Run anyway**. Free open-source
+> signing is on the way ([ADR-0007](governance/adr/0007-code-signing-signpath-foundation.md),
+> in Portuguese): the installer will be built on GitHub Actions
+> ([#12](https://github.com/eliezercarsoni/ditar/issues/12)) and signed by SignPath Foundation.
+> If you'd rather not run the binary, run from source (see *Development*) — it takes three
+> commands.
+
 ## Voice dictation
 
 > The interface is currently in Portuguese; English UI is

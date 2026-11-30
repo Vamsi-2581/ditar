@@ -13,9 +13,9 @@ são para ajustar com a voz e os fatos dele antes de postar.
 ## 1. Pré-requisitos (bloqueiam o dia D)
 
 - [ ] **GIF de 10 s** no topo do README — é o que converte no Show HN e no Reddit.
-- [ ] **#5 corrigida** (onboarding diz "segurar", padrão é toggle) — primeira impressão de quem instala.
+- [x] **#5 corrigida** (30/11/2026) (onboarding diz "segurar", padrão é toggle) — primeira impressão de quem instala.
 - [ ] Release mais recente baixa e instala limpo numa máquina sem o Ditar (teste com conta nova do Windows).
-- [ ] Seção no README: **"Windows SmartScreen warning"** — explica que o instalador ainda não é
+- [x] Seção no README: **"Windows SmartScreen warning"** (30/11/2026) — explica que o instalador ainda não é
       assinado, como seguir ("More info → Run anyway") e que a assinatura vem pela SignPath (ADR-0007).
       Sem isso, metade dos comentários do HN vira "is this malware?".
 - [ ] **Bloco de 6 h livres no dia D** para responder comentários. A regra do Show HN exige que

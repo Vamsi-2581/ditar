@@ -6,10 +6,23 @@ separado (`Ditar --onboarding`), sem CUDA. Reforça o diferencial: 100% local.
 from __future__ import annotations
 
 
+def how_to_dictate(mode: str, hotkey: str) -> str:
+    """Instrucao de ditado conforme o modo e o atalho realmente configurados."""
+    key = hotkey.upper()
+    if mode == "hold":
+        first = f"Segure {key}, fale, e solte — o texto aparece no app em foco."
+    else:
+        first = f"Aperte {key}, fale, e aperte de novo — o texto aparece no app em foco."
+    return first + "\nUm icone fica na bandeja do sistema (perto do relogio)."
+
+
 def open_onboarding() -> None:
     import tkinter as tk
     from tkinter import ttk
 
+    import config
+
+    cfg = config.load()
     root = tk.Tk()
     root.title("Bem-vindo ao Ditar")
     root.resizable(False, False)
@@ -30,8 +43,7 @@ def open_onboarding() -> None:
     ttk.Label(frm, text="Como ditar", font=("Segoe UI", 11, "bold")).grid(column=0, row=2, sticky="w")
     ttk.Label(
         frm,
-        text=("Segure CTRL+ALT+D, fale, e solte — o texto aparece no app em foco.\n"
-              "Um icone fica na bandeja do sistema (perto do relogio)."),
+        text=how_to_dictate(cfg["mode"], cfg["hotkey"]),
         justify="left",
         font=("Segoe UI", 10),
     ).grid(column=0, row=3, sticky="w", pady=(8, 16))
