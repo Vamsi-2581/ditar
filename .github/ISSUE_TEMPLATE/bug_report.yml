@@ -48,5 +48,5 @@ body:
     id: logs
     attributes:
       label: Logs
-      description: Relevant lines from the log in %LOCALAPPDATA%\Ditar, if any.
+      description: Relevant lines from %LOCALAPPDATA%\Ditar\ditar.log, if any.
       render: text
