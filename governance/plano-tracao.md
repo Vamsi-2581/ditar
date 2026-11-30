@@ -1,0 +1,94 @@
+---
+name: plano-tracao
+description: Plano de tração do Ditar rumo ao critério "Community builders" do Claude for Open Source (20 contribuidores externos com PR mergeado em 12 meses). Metas, fases e verificação.
+---
+
+# Plano de tração — Ditar
+
+**Criado em:** 30/11/2026 · **Candidatura:** enviada em 30/11/2026 (via "apply anyway")
+**Meta-alvo:** critério *Community builders* do Claude for Open Source — **20 contribuidores
+externos únicos com PR mergeado em 12 meses** — até **30/11/2027**. Reaplicar com números em
+**31/05/2027** se a primeira candidatura não passar.
+
+Por que esse critério: é o único alcançável por um app de usuário final. Downloads de registry
+(200 mil/mês) e dependentes (500 repos) são métrica de biblioteca; o Ditar é instalador.
+
+## Linha de base (30/11/2026)
+
+| Métrica | Valor |
+|---|---|
+| Estrelas | 0 |
+| Forks | 0 |
+| Downloads do instalador (todas as releases) | 5 |
+| Contribuidores externos | 0 |
+| Issues abertas por terceiros | 0 |
+
+## Fase 0 — Vitrine (dez/2026, 1ª quinzena)
+
+Quem chega precisa entender em 10 segundos e achar por onde entrar.
+
+- [ ] `README.md` em **inglês** (o atual vira `README.pt-BR.md`, com link cruzado no topo).
+- [ ] GIF de 10 s do ditado ao vivo no topo do README.
+- [ ] Descrição do repo em inglês; `homepage` apontando para a release mais recente.
+- [ ] `CONTRIBUTING.md` (rodar do fonte, estilo, como abrir PR), `CODE_OF_CONDUCT.md`, `SECURITY.md`.
+- [ ] Templates de issue (bug, feature) e de PR.
+- [ ] Habilitar **Discussions**.
+- [ ] **10 issues `good first issue`** + 5 `help wanted`, cada uma com contexto e arquivo de partida.
+
+**Verify:** `gh api repos/eliezercarsoni/ditar/community/profile --jq .health_percentage` = 100;
+`gh issue list -R eliezercarsoni/ditar -l "good first issue"` ≥ 10.
+
+## Fase 1 — Tirar barreira de entrada (dez/2026, 2ª quinzena)
+
+- [ ] **CI no GitHub Actions**: lint + testes + build do PyInstaller em cada PR. Contribuidor
+      externo não confia em repo sem check verde.
+- [ ] **Rodar do fonte sem GPU** documentado (fallback CPU já existe; falta o passo a passo).
+- [ ] **Code signing** (ADR-0005): o aviso do SmartScreen derruba download de quem não conhece o
+      projeto. Reavaliar o gatilho do ADR à luz desta meta.
+- [ ] Avaliar instalador leve (sem CUDA, ~150 MB) para quem não tem NVIDIA — 1 GB assusta.
+
+**Verify:** PR de teste vindo de um fork passa no CI sem intervenção.
+
+## Fase 2 — Lançamento (jan/2027)
+
+Uma onda concentrada, não posts soltos. Só depois das fases 0 e 1: tráfego sem porta de entrada
+é tráfego perdido.
+
+- [ ] **Show HN** — ângulo: "offline Wispr Flow alternative for Windows, any language".
+- [ ] Reddit: r/LocalLLaMA, r/speechtech, r/Windows, r/opensource (ler a regra de autopromoção
+      de cada sub antes — memória "canal frio: política antes da mensagem").
+- [ ] Brasil: TabNews, r/brdev — o diferencial em pt-BR é real.
+- [ ] Listagem no **AlternativeTo** como alternativa a Wispr Flow / Dragon.
+- [ ] PR nas listas *awesome-whisper* / *awesome-speech-recognition*.
+
+**Verify:** estrelas ≥ 100 e downloads ≥ 300 até 28/02/2027.
+
+## Fase 3 — Porta de contribuição contínua (fev–nov/2027)
+
+- [ ] **Épico Linux/macOS**: quebrar o port em issues pequenas (hotkey, injeção de texto, tray,
+      empacotamento). É o tipo de trabalho que atrai contribuidor de fora.
+- [ ] **i18n da interface** — uma issue por idioma; contribuição de entrada clássica.
+- [ ] SLA: **responder PR em até 48 h**, revisar em até 7 dias. Contribuidor ignorado não volta.
+- [ ] Agradecer cada contribuidor nas notas de release (`all-contributors` ou equivalente).
+
+## Metas e marcos
+
+| Data | Estrelas | Downloads acumulados | Contribuidores externos |
+|---|---|---|---|
+| 28/02/2027 | 100 | 300 | 3 |
+| 31/05/2027 (reaplicar) | 300 | 1.000 | 8 |
+| 30/11/2027 | 600 | 3.000 | **20** |
+
+## Medição (rodar 1×/mês)
+
+```bash
+gh api repos/eliezercarsoni/ditar --jq '{stars:.stargazers_count,forks:.forks_count}'
+gh api repos/eliezercarsoni/ditar/releases --jq '[.[].assets[]|select(.name|test("Setup"))|.download_count]|add'
+gh api "repos/eliezercarsoni/ditar/contributors?per_page=100" --jq '[.[]|select(.login!="eliezercarsoni")]|length'
+```
+
+## Riscos
+
+- **Instalador de 1 GB + SmartScreen** é o maior freio de adoção — por isso a fase 1 vem antes do lançamento.
+- **Só Windows + NVIDIA** limita o público; o épico Linux/macOS é ao mesmo tempo alcance e porta de contribuição.
+- **Tempo do mantenedor**: a fase 3 exige constância (SLA de 48 h). Reservar um bloco fixo semanal.
