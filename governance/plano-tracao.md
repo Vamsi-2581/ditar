@@ -57,14 +57,19 @@ externo.
 ## Fase 2 — Lançamento (jan/2027)
 
 Uma onda concentrada, não posts soltos. Só depois das fases 0 e 1: tráfego sem porta de entrada
-é tráfego perdido.
+é tráfego perdido. **Textos, regras de cada canal e ordem da onda:
+[kit-lancamento.md](lancamento/kit-lancamento.md)** (preparado em 30/11/2026).
 
-- [ ] **Show HN** — ângulo: "offline Wispr Flow alternative for Windows, any language".
-- [ ] Reddit: r/LocalLLaMA, r/speechtech, r/Windows, r/opensource (ler a regra de autopromoção
-      de cada sub antes — memória "canal frio: política antes da mensagem").
-- [ ] Brasil: TabNews, r/brdev — o diferencial em pt-BR é real.
-- [ ] Listagem no **AlternativeTo** como alternativa a Wispr Flow / Dragon.
-- [ ] PR nas listas *awesome-whisper* / *awesome-speech-recognition*.
+Ajuste de ângulo (30/11/2026): "alternativa offline ao Wispr Flow para Windows" já tem dono —
+Handy, 40,8 mil estrelas, multiplataforma. O Ditar entra por **ditado + transcrição em lote no
+mesmo pacote** e **pt-BR com acento**.
+
+- [ ] Pré-requisitos do dia D: GIF, #5, aviso de SmartScreen no README, 6 h livres.
+- [ ] **AlternativeTo** (D-14) e PR em *Awesome-Whisper-Apps* (D-7).
+- [ ] **Show HN** — ter a qui, 10–12 h BRT.
+- [ ] TabNews (artigo técnico, sem `Pitch:`) no dia D; Reddit um sub por dia: r/LocalLLaMA,
+      r/brdev, r/opensource, r/speechtech (reler a aba Rules no dia; afiliação declarada).
+- [ ] *awesome-voice-typing* ao passar de ~50 ★; *sindresorhus/awesome-whisper* ao passar de 100 ★.
 
 **Verify:** estrelas ≥ 100 e downloads ≥ 300 até 28/02/2027.
 
