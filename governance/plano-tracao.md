@@ -23,20 +23,20 @@ Por que esse critério: é o único alcançável por um app de usuário final. D
 | Contribuidores externos | 0 |
 | Issues abertas por terceiros | 0 |
 
-## Fase 0 — Vitrine (dez/2026, 1ª quinzena)
+## Fase 0 — Vitrine (dez/2026, 1ª quinzena) — feita em 30/11/2026, falta o GIF
 
 Quem chega precisa entender em 10 segundos e achar por onde entrar.
 
-- [ ] `README.md` em **inglês** (o atual vira `README.pt-BR.md`, com link cruzado no topo).
+- [x] `README.md` em **inglês** (o atual vira `README.pt-BR.md`, com link cruzado no topo).
 - [ ] GIF de 10 s do ditado ao vivo no topo do README.
-- [ ] Descrição do repo em inglês; `homepage` apontando para a release mais recente.
-- [ ] `CONTRIBUTING.md` (rodar do fonte, estilo, como abrir PR), `CODE_OF_CONDUCT.md`, `SECURITY.md`.
-- [ ] Templates de issue (bug, feature) e de PR.
-- [ ] Habilitar **Discussions**.
-- [ ] **10 issues `good first issue`** + 5 `help wanted`, cada uma com contexto e arquivo de partida.
+- [x] Descrição do repo em inglês; `homepage` apontando para a release mais recente.
+- [x] `CONTRIBUTING.md` (rodar do fonte, estilo, como abrir PR), `CODE_OF_CONDUCT.md`, `SECURITY.md`.
+- [x] Templates de issue (bug, feature) e de PR.
+- [x] Habilitar **Discussions**.
+- [x] **10 issues `good first issue`** + 5 `help wanted`, cada uma com contexto e arquivo de partida.
 
-**Verify:** `gh api repos/eliezercarsoni/ditar/community/profile --jq .health_percentage` = 100;
-`gh issue list -R eliezercarsoni/ditar -l "good first issue"` ≥ 10.
+**Verify:** `gh api repos/eliezercarsoni/ditar/community/profile --jq .health_percentage` = 100 ✅ (30/11/2026);
+`gh issue list -R eliezercarsoni/ditar -l "good first issue"` ≥ 10 ✅ (#1–#10; help wanted #11–#15).
 
 ## Fase 1 — Tirar barreira de entrada (dez/2026, 2ª quinzena)
 
