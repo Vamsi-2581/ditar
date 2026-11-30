@@ -1,0 +1,52 @@
+name: Bug report
+description: Something doesn't work as expected
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting! English or Portuguese are both fine. Please don't attach audio with personal content.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Notepad
+        2. Press CTRL+ALT+D and say ...
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Ditar version
+      description: Shown by tray menu → Verificar atualizacoes (Check for updates), or the installer file name.
+      placeholder: "1.3.7"
+    validations:
+      required: true
+  - type: dropdown
+    id: gpu
+    attributes:
+      label: Hardware
+      options:
+        - NVIDIA GPU
+        - CPU only
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Windows version
+      placeholder: "Windows 11 24H2"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Relevant lines from the log in %LOCALAPPDATA%\Ditar, if any.
+      render: text

@@ -1,93 +1,108 @@
-# Ditar — ditado por voz e transcrição 100% locais
+# Ditar — 100% local voice dictation and transcription for Windows
 
-Ditado por voz ao vivo (estilo Wispr Flow) e transcrição de áudios em lote, **100% locais**,
-acelerados por GPU com [faster-whisper](https://github.com/SYSTRAN/faster-whisper). Sem nuvem,
-sem conta, sem mensalidade — o áudio **nunca sai da máquina**.
+**English** · [Português (Brasil)](README.pt-BR.md)
 
-## Instalar (Windows)
+System-wide voice dictation (Wispr Flow style) and batch audio transcription that run
+**entirely on your machine**, GPU-accelerated with
+[faster-whisper](https://github.com/SYSTRAN/faster-whisper). No cloud, no account, no
+subscription — your audio **never leaves your computer**.
 
-Na [última release](https://github.com/eliezercarsoni/ditar/releases/latest), baixe o
-**`Ditar-Setup-<versão>.exe`** (o instalador completo, ~1 GB) e execute. A instalação é
-**por usuário, sem prompt de administrador**, em `%LocalAppData%\Ditar`, e cria atalhos no
-Menu Iniciar e na Área de Trabalho.
+- Hold a hotkey, speak, release: the text is typed into whatever app has focus.
+- Works with any language Whisper supports; tuned and tested for Portuguese (accents included).
+- Batch-transcribe files and folders to `.srt` subtitles and readable `.md` transcripts.
+- Delta auto-updates (a few MB, not the 1 GB package), searchable local history, MIT licensed.
 
-> Os arquivos `delta-*.zip` da release são atualizações incrementais aplicadas pelo próprio
-> app (ver *Atualizações automáticas*) — **não** servem para uma instalação nova.
+## Install (Windows)
 
-> GPU NVIDIA é usada automaticamente (as libs CUDA vêm no pacote). Sem GPU, cai para CPU.
-> Na 1ª execução, o modelo de voz (~1,5 GB) é baixado uma vez (com barra de progresso).
+From the [latest release](https://github.com/eliezercarsoni/ditar/releases/latest), download
+**`Ditar-Setup-<version>.exe`** (the full installer, ~1 GB) and run it. It installs
+**per user, with no admin prompt**, into `%LocalAppData%\Ditar`, and adds Start Menu and
+Desktop shortcuts.
 
-## Ditado por voz
+> The `delta-*.zip` files in a release are incremental updates applied by the app itself
+> (see *Automatic updates*) — they **cannot** be used for a fresh install.
 
-Um ícone fica na **bandeja do sistema**. Atalho padrão: **`CTRL+ALT+D`** (configurável).
+> An NVIDIA GPU is used automatically (CUDA libraries are bundled). Without one, Ditar falls
+> back to CPU. On first launch the speech model (~1.5 GB) is downloaded once, with a progress bar.
 
-- **Modo Segurar** (padrão): segure `CTRL+ALT+D` enquanto fala, solte → o texto é digitado no app em foco.
-- **Modo Toggle**: aperte para começar, aperte de novo para parar.
-- Um **HUD** flutuante mostra "Ouvindo…" / "Escrevendo…"; um **som suave** marca início/fim.
-- O texto é colado via clipboard (robusto para acentuação PT) e o clipboard anterior é restaurado;
-  se o clipboard estiver ocupado por outro app, o Ditar digita o texto direto (SendInput) — sem perder o ditado.
+## Voice dictation
 
-**Configurações** (menu da bandeja → *Configurações*): microfone, **modelo de voz**, **idioma**,
-som on/off, modo (segurar/toggle) e atalho. Mic, som e idioma valem na hora; modo e atalho aplicam
-em segundos; **trocar o modelo exige reiniciar o Ditar** (e baixa o novo modelo na 1ª vez).
+> The interface is currently in Portuguese; English UI is
+> [on the roadmap](https://github.com/eliezercarsoni/ditar/labels/good%20first%20issue) and a
+> great first contribution. Menu names below are translated.
 
-> Para digitar dentro de apps abertos **como administrador**, o Ditar também precisa rodar como
-> admin (limitação do hook de teclado do Windows). Em apps normais, funciona sem elevação.
+Ditar lives in the **system tray**. Default hotkey: **`CTRL+ALT+D`** (configurable).
 
-## Transcrição em lote (CLI)
+- **Toggle mode** (default): press to start, press again to stop.
+- **Hold mode**: hold the hotkey while you speak, release to type.
+- A floating **HUD** shows when it is listening and writing; a **soft chime** marks start and stop.
+- Text is pasted through the clipboard (robust for accented characters) and your previous
+  clipboard is restored. If another app is holding the clipboard, Ditar types the text
+  directly (SendInput) — the dictation is never lost.
 
-`Transcrever.exe` (instalado junto, em `%LocalAppData%\Ditar`) transcreve arquivos e pastas:
+**Settings** (tray menu → *Settings*): microphone, **speech model**, **language**, sound
+on/off, mode (hold/toggle) and hotkey. Mic, sound and language apply immediately; mode and
+hotkey within seconds; **changing the model requires restarting Ditar** (and downloads the new
+model on first use).
+
+> To type into apps running **as administrator**, Ditar must also run as administrator
+> (a Windows keyboard-hook limitation). Regular apps work without elevation.
+
+## Batch transcription (CLI)
+
+`Transcrever.exe` (installed alongside, in `%LocalAppData%\Ditar`) transcribes files and folders:
 
 ```powershell
-Transcrever .\reuniao.m4a               # um arquivo
-Transcrever "C:\audios\caixa-de-entrada" # uma pasta inteira
-Transcrever -r .\pasta-com-subpastas     # incluir subpastas
-Transcrever --skip-existing .\lote        # pular o que já foi transcrito
+Transcrever .\meeting.m4a                # one file
+Transcrever "C:\audio\inbox"             # a whole folder
+Transcrever -r .\folder-with-subfolders  # include subfolders
+Transcrever --skip-existing .\batch      # skip files already transcribed
+Transcrever --language en .\talk.mp3     # language code, or 'auto' to detect (default: pt)
 ```
 
-Saída no mesmo diretório de cada áudio: `<nome>.srt` (legendas) e `<nome>.md` (parágrafos por turno).
-Formatos: qualquer um que o ffmpeg leia (`.ogg`, `.mp3`, `.m4a`, `.wav`, `.opus`, `.flac`, …).
+Output goes next to each audio file: `<name>.srt` (subtitles) and `<name>.md` (paragraphs split
+on pauses). Any format ffmpeg can read works (`.ogg`, `.mp3`, `.m4a`, `.wav`, `.opus`, `.flac`, …).
 
-## Atualizações automáticas
+## Automatic updates
 
-O app checa a [página de releases](https://github.com/eliezercarsoni/ditar/releases) e avisa quando
-há versão nova (menu da bandeja → *Verificar atualizações*). A atualização é **delta**: baixa só os
-arquivos que mudaram (uns MB), não o pacote inteiro — fecha, atualiza e reabre o app sozinho.
+The app checks the [releases page](https://github.com/eliezercarsoni/ditar/releases) and lets you
+know when a new version is out (tray menu → *Check for updates*). Updates are **deltas**: only
+the files that changed are downloaded (a few MB, not the whole package); Ditar closes, updates
+and restarts on its own.
 
 ## Performance
 
-Na RTX 3050 6GB: **~16× mais rápido que tempo real** (1h de áudio em ~4 min). Modelo padrão
-`large-v3-turbo` (CUDA, `int8_float16`, pt), qualidade equivalente ao Whisper large-v3.
+On an RTX 3050 6 GB: **~16× faster than real time** (1 h of audio in ~4 min). Default model
+`large-v3-turbo` (CUDA, `int8_float16`), quality on par with Whisper large-v3.
 
 ## Troubleshooting
 
-- **O ditado não escreve nada** → o microfone certo pode não ser o padrão do Windows. Em
-  *Configurações → Microfone*, escolha o dispositivo correto e teste.
-- **Acentuação errada no `.md`** → o arquivo está em UTF-8; abra no VS Code/Obsidian/Notepad com UTF-8.
-- **Saída do CLI muda a cada execução / alucina no fim** → o default em CUDA é `int8_float16`
-  (determinístico). Para forçar o antigo: `Transcrever --compute-type float16`.
-- **VRAM cheia** → `Transcrever --model medium` ou feche outros apps que usem a GPU.
+- **Dictation types nothing** → the right microphone may not be the Windows default. Pick it in
+  *Settings → Microphone* and test.
+- **Wrong accents in the `.md`** → the file is UTF-8; open it in an editor using UTF-8.
+- **CLI output varies between runs / hallucinates at the end** → the CUDA default is
+  `int8_float16` (deterministic). To force the old behavior: `Transcrever --compute-type float16`.
+- **Out of VRAM** → `Transcrever --model medium`, or close other GPU-heavy apps.
 
-## Desenvolvimento / build
+## Development
 
-Stack: Python 3.12 + faster-whisper/CTranslate2 (CUDA via wheels `nvidia-*`), `sounddevice`,
-`keyboard`, `pystray`, Tk. Empacotado com **PyInstaller** (`build/ditar.spec`) e **Inno Setup**
-(`build/installer.iss`); auto-update por delta via `build/make_delta.py` (ver `governance/`).
+Stack: Python 3.12 + faster-whisper/CTranslate2 (CUDA through the `nvidia-*` wheels),
+`sounddevice`, `keyboard`, `pystray`, Tk. Packaged with **PyInstaller** (`build/ditar.spec`) and
+**Inno Setup** (`build/installer.iss`); delta updates via `build/make_delta.py`.
 
 ```powershell
 py -3.12 -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.txt          # runtime
-.venv\Scripts\python.exe -m pip install -r build\requirements-build.txt  # build (PyInstaller)
-# rodar do código:
-.venv\Scripts\python.exe ditar.py            # daemon de ditado
-.venv\Scripts\python.exe transcrever.py <arquivo|pasta>
-# empacotar:
-.venv\Scripts\pyinstaller.exe build\ditar.spec --distpath build\dist --workpath build\work --noconfirm
-& "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" build\installer.iss
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe ditar.py                      # dictation daemon
+.venv\Scripts\python.exe ditar.py --device cpu         # no NVIDIA GPU
+.venv\Scripts\python.exe transcrever.py <file|folder>  # batch transcription
 ```
 
-A governança do projeto (business case, ADRs, specs, roadmap) está em [`governance/`](governance/).
+Contributions are welcome — start with [CONTRIBUTING.md](CONTRIBUTING.md) and the
+[`good first issue`](https://github.com/eliezercarsoni/ditar/labels/good%20first%20issue) label.
+Project governance (business case, ADRs, specs, roadmap — in Portuguese) lives in
+[`governance/`](governance/).
 
-## Licença
+## License
 
-MIT.
+[MIT](LICENSE).

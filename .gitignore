@@ -42,3 +42,11 @@ build/manifests/
 # intencao explicita e cobre arquivo que nao seja .md. O repo e PUBLICO: diario carrega
 # contexto de trabalho e tabela de custo por sessao.
 logs/
+
+# Docs de comunidade do repo publico — excecao ao "*.md" acima
+!README.pt-BR.md
+!CONTRIBUTING.md
+!CODE_OF_CONDUCT.md
+!SECURITY.md
+!.github/
+!.github/**/*.md
