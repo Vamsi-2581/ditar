@@ -179,8 +179,27 @@ def load_model(model_name: str, device: str, compute_type: str) -> WhisperModel:
     print(f"[transcrever] modelo carregado em {time.time() - t0:.1f}s")
     return model
 
+def resolve_output_paths(
+   audio_path: Path,
+   input_root: Path | None,
+   output_dir: Path | None,
+) -> tuple[Path, Path]:
+    if output_dir is None:
+       return audio_path.with_suffix(".srt"), audio_path.with_suffix(".md")
+    if input_root is not None and input_root.is_dir():
+       base = output_dir / audio_path.relative_to(input_root)
+    else:
+        base = output_dir / audio_path.name
+       return base.with_suffix(".srt"), base.with_suffix(".md")
 
-def transcribe_one(model: WhisperModel, audio_path: Path, language: str | None) -> None:
+
+def transcribe_one(
+   model: WhisperModel,
+   audio_path: Path,
+   language: str | None,
+   output_dir: Path | None = None,
+   input_root: Path | None = None,
+) -> None:
     print(f"[transcrever] arquivo: {audio_path}")
 
     t1 = time.time()
@@ -203,9 +222,9 @@ def transcribe_one(model: WhisperModel, audio_path: Path, language: str | None) 
     elapsed = time.time() - t1
     rtf = elapsed / info.duration if info.duration > 0 else 0
     print(f"[transcrever] transcricao concluida em {elapsed:.1f}s (RTF={rtf:.2f}x)")
+    srt_path, md_path = resolve_output_paths(audio_path, input_root, output_dir)
 
-    srt_path = audio_path.with_suffix(".srt")
-    md_path = audio_path.with_suffix(".md")
+   srt_path.parent.mkdir(parents=True, exist_ok=True) 
     write_srt(segments, srt_path)
     write_md(segments, md_path, source=audio_path)
     print(f"[transcrever] gerado: {srt_path}")
@@ -234,6 +253,8 @@ def parse_args() -> argparse.Namespace:
         default=None,
         help="tipo numerico (default: int8_float16 em cuda, int8 em cpu)",
     )
+    p.add_argument("--output-dir", type=Path, default=None, metavar="PATH",
+                   help="Write .srt and .md outputs under PATH instead of next to each audio file.")
     return p.parse_args()
 
 
@@ -243,11 +264,14 @@ def main() -> None:
     files = gather_audio_files(args.paths, recursive=args.recursive)
     if not files:
         sys.exit("erro: nenhum arquivo de audio encontrado nos caminhos informados.")
-
+    input_root = args.paths[0].resolve() if len(args.paths) == 1 and args.paths[0].is_dir() else None
+    if args.output_dir is not None:
+        args.output_dir.mkdir(parents=True, exist_ok=True)
+        
     if args.skip_existing:
         pending = [
             f for f in files
-            if not (f.with_suffix(".srt").exists() and f.with_suffix(".md").exists())
+            if not all(p.exists() for p in resolve_output_paths(f, input_root, args.output_dir))
         ]
         skipped = len(files) - len(pending)
         if skipped:
@@ -285,7 +309,7 @@ def main() -> None:
         try:
             if model is None:
                 model = load_model(model_name, device, compute_type)
-            transcribe_one(model, audio_path, language=language)
+            transcribe_one(model, audio_path, language=language, output_dir=args.output_dir, input_root=input_root)
             ok += 1
         except RuntimeError as e:
             msg = str(e).lower()
@@ -300,7 +324,8 @@ def main() -> None:
                 device, model_name, compute_type = "cpu", "medium", "int8"
                 try:
                     model = load_model(model_name, device, compute_type)
-                    transcribe_one(model, audio_path, language=language)
+                    transcribe_one(model, audio_path, language=language, output_dir=args.output_dir,
+                                   input_root=input_root)
                     ok += 1
                 except Exception as e2:
                     print(f"[transcrever] falhou tambem na CPU: {e2}", file=sys.stderr)
