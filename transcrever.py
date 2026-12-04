@@ -184,14 +184,26 @@ def resolve_output_paths(
    input_root: Path | None,
    output_dir: Path | None,
 ) -> tuple[Path, Path]:
-    if output_dir is None:
-       return audio_path.with_suffix(".srt"), audio_path.with_suffix(".md")
-    if input_root is not None and input_root.is_dir():
-       base = output_dir / audio_path.relative_to(input_root)
-    else:
-        base = output_dir / audio_path.name
-       return base.with_suffix(".srt"), base.with_suffix(".md")
+ if output_dir is None:
+     return audio_path.with_suffix(".srt"), audio_path.with_suffix(".md")
+  if input_root is not None and input_root.is_dir():
+     base = output_dir / audio_path.relative_to(input_root)
+  else:
+      base = output_dir / audio_path.name
+     return base.with_suffix(".srt"), base.with_suffix(".md")
 
+def check_output_collisions(
+    pairs: list[tuple[Path, Path | None]],
+    output_dir: Path | None,
+) -> None:
+    seen: set[Path] = set()
+    for audio_path, input_root in pairs:
+        srt_path, _ = resolve_output_paths(audio_path, input_root, output_dir)
+        resolved = srt_path.resolve()
+        if resolved in seen:
+            raise ValueError(f"Output path collision for {audio_path}: {srt_path}")
+        seen.add(resolved)
+        
 
 def transcribe_one(
    model: WhisperModel,
@@ -268,6 +280,12 @@ def main() -> None:
     if args.output_dir is not None:
         args.output_dir.mkdir(parents=True, exist_ok=True)
         
+    pairs = [(f, input_root) for f in files]
+    try:
+        check_output_collisions(pairs, args.output_dir)
+    except ValueError as err:
+        print(f"[transcrever] erro: {err}", file=sys.stderr)
+        sys.exit(1)
     if args.skip_existing:
         pending = [
             f for f in files
