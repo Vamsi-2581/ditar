@@ -190,7 +190,7 @@ def resolve_output_paths(
      base = output_dir / audio_path.relative_to(input_root)
   else:
       base = output_dir / audio_path.name
-     return base.with_suffix(".srt"), base.with_suffix(".md")
+ return base.with_suffix(".srt"), base.with_suffix(".md")
 
 def check_output_collisions(
     pairs: list[tuple[Path, Path | None]],
